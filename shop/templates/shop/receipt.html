@@ -1,0 +1,9 @@
+{% extends 'shop/base.html' %}{% load shopfmt %}{% block title %}پیگیری سفارش{% endblock %}
+{% block body %}<section class="wrap panel"><div class="box receipt"><h2>سفارش #{{ order.pk|fa }}</h2>
+{% if order.sandbox %}<p class="notice">سفارش آزمایشی؛ فاقد پرداخت واقعی</p>{% endif %}<h3>{{ order.get_status_display }}</h3>
+{% if order.ref %}<p>شماره مرجع: <bdi>{{ order.ref }}</bdi></p>{% endif %}
+{% if order.tracking %}<p>رهگیری: {{ order.tracking }}</p>{% endif %}
+{% for line in order.lines.all %}<p class="row"><span>{{ line.name }}</span><span>× {{ line.qty|fa }}</span></p>{% endfor %}
+<h3 class="row total">مبلغ کل <span>{{ order.total|money }} تومان</span></h3>
+{% if not order.paid %}{% if order.status == 'review' %}<p class="notice">پرداخت بعد از پایان رزرو دریافت شده است. برای هماهنگی بازگشت وجه با شما تماس خواهیم گرفت.</p>{% elif order.status != 'refunded' %}<p>در صورت کسر وجه، مجدد پرداخت نکنید و استعلام بگیرید.</p><form method="post">{% csrf_token %}<button class="btn">استعلام پرداخت</button> {% if pay_url %}<a class="btn lime" href="{{ pay_url }}">ادامه پرداخت</a>{% endif %}</form>{% endif %}{% endif %}
+<p>برای پیگیری، نشانی این صفحه را نزد خود نگه دارید.</p><a href="/">بازگشت به فروشگاه ←</a></div></section>{% endblock %}

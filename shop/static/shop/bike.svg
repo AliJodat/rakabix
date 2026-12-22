@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 530">
+ <defs>
+  <linearGradient id="metal" x2=".4" y2="1"><stop stop-color="#131617"/><stop offset=".23" stop-color="#676e73"/><stop offset=".29" stop-color="#34393c"/><stop offset=".56" stop-color="#0d1013"/><stop offset=".74" stop-color="#34383b"/><stop offset="1" stop-color="#06090a"/></linearGradient>
+  <linearGradient id="paint" x2=".2" y2="1"><stop stop-color="#c6ff26"/><stop offset=".32" stop-color="#acfa00"/><stop offset=".62" stop-color="#85cb00"/><stop offset="1" stop-color="#417500"/></linearGradient>
+  <linearGradient id="steel"><stop stop-color="#222629"/><stop offset=".37" stop-color="#d7dcda"/><stop offset=".51" stop-color="#777f82"/><stop offset="1" stop-color="#313439"/></linearGradient>
+  <linearGradient id="shock"><stop stop-color="#65411b"/><stop offset=".3" stop-color="#ffcd74"/><stop offset=".45" stop-color="#d39143"/><stop offset="1" stop-color="#643111"/></linearGradient>
+  <g id="spokes" fill="none" stroke="#343738" stroke-width="1.7"><path d="M0-144 13 0M0-144-13 0M0 144 13 0M0 144-13 0M144 0 0-13M144 0 0 13M-144 0 0-13M-144 0 0 13"/></g>
+  <g id="rim" fill="none">
+   <use href="#spokes"/><use href="#spokes" transform="rotate(11.25)"/><use href="#spokes" transform="rotate(22.5)"/><use href="#spokes" transform="rotate(33.75)"/><use href="#spokes" transform="rotate(45)"/><use href="#spokes" transform="rotate(56.25)"/><use href="#spokes" transform="rotate(67.5)"/><use href="#spokes" transform="rotate(78.75)"/>
+   <circle r="165" stroke="#0b0d10" stroke-width="34"/><circle r="179" stroke="#0e1011" stroke-width="12" stroke-dasharray="7 3 12 4"/>
+   <circle r="175" stroke="#2b2e30" stroke-width="5" stroke-dasharray="2 4 6 5"/><circle r="170" stroke="#242527" stroke-width="3"/>
+   <circle r="162" stroke="#202022" stroke-width="11"/><circle r="156" stroke="#464748"/>
+   <circle r="147" stroke="#191b1f" stroke-width="14"/><circle r="142" stroke="#44484d" stroke-width="1.8"/>
+   <circle r="143" stroke="#777" stroke-width="3" stroke-dasharray="2 26.08"/>
+   <circle r="146" stroke="#686b6a" stroke-width="5" stroke-dasharray="30 4 6 4 8 4 9 241" transform="rotate(-22)"/>
+   <circle r="161" stroke="#d2d3ca" stroke-width="8" stroke-dasharray="4 2 3 2 8 2 3 2 7 2 5 3 6 3 4 2 5 445" transform="rotate(39)"/>
+   <circle r="45" stroke="#8d9290" stroke-width="10"/><circle r="45" stroke="#222525" stroke-width="5" stroke-dasharray="3 5"/><circle r="28" stroke="#5c6365" stroke-width="28" stroke-dasharray="8 14"/><circle r="17" fill="url(#metal)" stroke="#27282a" stroke-width="4"/>
+   <path d="M0 -139v9" stroke="#060708" stroke-width="4"/>
+  </g>
+ </defs>
+ <g stroke-linecap="round" stroke-linejoin="round">
+ <use href="#rim" x="202" y="322"/><use href="#rim" x="678" y="322"/>
+ <path d="M401 327l57-63h23" stroke="#17191a" stroke-width="13"/>
+ <!-- saddle and seatpost -->
+ <path d="M376 207L333 95" stroke="#17191a" stroke-width="20"/><path d="M365 185L330 94" stroke="#626564" stroke-width="4"/>
+ <path d="M345 117l-11-28" stroke="url(#steel)" stroke-width="16"/><path d="M308 74q17 38 63 4" fill="none" stroke="#161819" stroke-width="6"/>
+ <path d="M270 57q28-1 60 6l72 8q16 2 9 11l-49-1-42 5q-26 1-50-15-7-5 0-14" fill="url(#metal)"/><path d="M275 60l80 10" stroke="#8b9291" stroke-width="2"/>
+ <!-- handlebar, cables and fork -->
+ <path d="M531 35q140-5 68 104M546 34q160-1 76 142l-73-6M545 45q148 8 59 186" stroke="#181b1a" stroke-width="3" fill="none"/>
+ <path d="M560 38l57-13m-29 13l-31 17" stroke="#161819" stroke-width="10"/><path d="M591 104L563 40l36-7" stroke="#1c2021" stroke-width="22"/>
+ <path d="M558 37l-51-4" stroke="url(#metal)" stroke-width="18"/><path d="M547 45l-26 25" stroke="#101215" stroke-width="5"/>
+ <path d="M596 139l17 36" stroke="#18191b" stroke-width="29"/>
+ <g transform="translate(601 150) rotate(-24)"><rect x="-10" width="20" height="90" rx="3" fill="url(#shock)"/><rect x="-17" y="-5" width="35" height="21" rx="4" fill="url(#metal)"/><rect x="-13" y="-11" width="23" height="7" rx="2" fill="#267996"/>
+ <rect x="-15" y="72" width="29" height="120" rx="7" fill="url(#metal)"/><path d="M-14 73h28M-14 78h28" stroke="#0b0e0e" stroke-width="4"/><path d="M-7 91l15 10v10l-15-10zm0 16l15 10v11l-15-11z" fill="#b4f726"/><path d="M-13 136h25" stroke="#939a9c" stroke-width="2"/></g>
+ <circle cx="678" cy="322" r="12" fill="#101316" stroke="#5c5d5d" stroke-width="4"/><circle cx="678" cy="322" r="4" fill="#7d8080"/>
+ <!-- rear triangle -->
+ <path d="M208 321L350 181l31-6M201 321l199 12" stroke="#181b1c" stroke-width="19" fill="none"/>
+ <path d="M207 318l142-141 28-5M202 317l194 11" stroke="#585d5e" stroke-width="5" fill="none"/>
+ <path d="M337 190l18-16 31-5" stroke="url(#paint)" fill="none" stroke-width="17"/>
+ <!-- front triangle -->
+ <path d="M350 149l19-5 22 53 20 72 27 54-19 15-38-62-17-69z" fill="url(#paint)" stroke="#50740a" stroke-width="2"/>
+ <path d="M358 174L527 101l41-8 17-3 11 31-55 3-168 68z" fill="url(#paint)"/><path d="M360 174L530 103l46-9" fill="none" stroke="#e3ff92" stroke-width="4"/>
+ <path d="M578 103l26 30-141 174-32 36-24-23 20-30 131-161z" fill="url(#paint)"/>
+ <path d="M592 139L424 332l13 5 159-187z" fill="#548602"/><path d="M566 122L425 298" stroke="#e0ff86" stroke-width="4"/>
+ <path d="M565 83l26-7 24 61-24 11-18-33z" fill="url(#paint)"/><path d="M567 84l24-9M594 148l20-9M348 151l19-7" stroke="#151719" stroke-width="8"/>
+ <text transform="translate(475 270) rotate(-50) skewX(-10)" font-family="Arial,sans-serif" font-weight="1000" font-size="24" letter-spacing="-1.4" fill="#121619">REKABIX</text>
+ <path d="M346 205l72 54" stroke="#0c0f0f" stroke-width="18"/><path d="M355 210l43 33" stroke="url(#steel)" stroke-width="10"/><path d="M373 226l21 13" stroke="#1b1d1e" stroke-width="14"/>
+ <path d="M396 242l-36 16-12-49" fill="none" stroke="#303333" stroke-width="12"/><circle cx="351" cy="208" r="9" fill="#62696a" stroke="#121616" stroke-width="4"/>
+ <!-- drivetrain -->
+ <circle cx="202" cy="322" r="46" fill="url(#metal)" stroke="#747878" stroke-dasharray="3 4" stroke-width="5"/>
+ <circle cx="202" cy="322" r="34" stroke="#888e90" stroke-dasharray="3 4" fill="#1e2021" stroke-width="16"/><circle cx="202" cy="322" r="23" fill="url(#steel)" stroke="#2d3031" stroke-width="7"/>
+ <path d="M201 322l-16 36 31 38" stroke="#17191b" stroke-width="16" fill="none"/><circle cx="216" cy="395" r="10" fill="#131614" stroke="#525555" stroke-width="5"/>
+ <path d="M204 289l213-6a47 47 0 0 1 6 94L217 405l-38-56" fill="none" stroke="#272827" stroke-width="6"/>
+ <path d="M204 289l213-6a47 47 0 0 1 6 94L217 405l-38-56" fill="none" stroke="#989994" stroke-dasharray="1 5" stroke-width="2"/>
+ <circle cx="420" cy="330" r="41" stroke="#181a1b" fill="none" stroke-width="13"/><circle cx="420" cy="330" r="24" fill="#303233" stroke="#121514" stroke-width="23" stroke-dasharray="19 18"/>
+ <path d="M420 330l-61 62" stroke="#151617" stroke-width="18"/><path d="M415 337l-54 54" stroke="#4a4d50" stroke-width="4"/>
+ <circle cx="420" cy="330" r="9" stroke="#aaa" stroke-width="3" fill="#151616"/><rect x="332" y="389" width="50" height="11" rx="3" fill="#141517"/>
+ </g></svg>

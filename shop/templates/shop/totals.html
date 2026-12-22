@@ -1,0 +1,1 @@
+{% load shopfmt %}<p class="row"><span>جمع اقلام</span><span>{{ subtotal|money }} تومان</span></p>{% if deliver %}<p class="row"><span>ارسال</span><span>{% if shipping %}{{ shipping|money }} تومان{% else %}رایگان{% endif %}</span></p>{% endif %}<h3 class="row total"><span>مبلغ پرداخت</span><span>{{ total|money }} تومان</span></h3>

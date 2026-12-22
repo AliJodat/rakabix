@@ -1,0 +1,8 @@
+{% extends 'shop/base.html' %}{% load shopfmt %}{% block title %}سبد خرید{% endblock %}
+{% block body %}<section class="wrap panel"><div class="section-title"><h2>سبد خرید</h2><a href="/#store">ادامه خرید ←</a></div>
+{% if rows %}<div class="split"><div class="box">{% for r in rows %}<div class="line">
+ <a class="visual" href="{% url 'detail' r.p.pk %}">{% include 'shop/picture.html' with p=r.p %}</a>
+ <div class="lineinfo"><a href="{% url 'detail' r.p.pk %}">{{ r.p.name }}</a><p>{{ r.amount|money }} تومان</p>{% if r.qty > r.p.free %}<span class="error">موجودی کافی نیست</span>{% endif %}</div>
+ <form method="post" action="{% url 'change' r.p.pk %}" class="qty">{% csrf_token %}<button name="action" value="add" aria-label="افزایش">+</button>{{ r.qty|fa }}<button name="action" value="less" aria-label="کاهش">−</button><button name="action" value="remove">حذف</button></form>
+</div>{% endfor %}</div><aside class="box">{% include 'shop/totals.html' %}<a class="btn lime full" href="{% url 'checkout' %}">ادامه و پرداخت <svg><use href="#left"/></svg></a></aside></div>
+{% else %}<div class="empty box"><h3>سبد شما خالی است.</h3><a class="btn lime" href="/#store">مشاهده فروشگاه</a></div>{% endif %}</section>{% endblock %}

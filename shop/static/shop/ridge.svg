@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 510">
+ <defs>
+ <linearGradient id="sun" x2=".18" y2="1"><stop stop-color="#bcff00"/><stop offset="1" stop-color="#799709"/></linearGradient>
+ <linearGradient id="hills" x2="0" y2="1"><stop stop-color="#303632"/><stop offset="1" stop-color="#0c0e10"/></linearGradient>
+ <pattern id="grid" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".26"/></pattern>
+ <path id="ridge" d="M-10 208L83 183l50 12 33-36 34 13 62-55 52 14 96-61 73 48 28-10 106 78 73-27 62 58 105-8 50 200H-10z"/>
+ </defs>
+ <circle cx="417" cy="247" r="216" fill="url(#sun)"/><circle cx="417" cy="247" r="232" fill="none" stroke="#b8fb00" stroke-opacity=".32" stroke-dasharray="1 6" stroke-width="6"/>
+ <g transform="translate(0 60)"><use href="#ridge" fill="#525c3f"/><path fill="#858d64" d="M410 70l-53 86 59-40 10 20 11-9 48 50-44-83zm-148 47-9 39-53 16zm-96 42-7 26-26 10z"/><use href="#ridge" fill="url(#grid)" opacity=".4"/>
+ <path d="M0 209l90-21 84 58 69-35 42 7 83-65 20 6 71-30 72 15 55 51 52 12 34 26 84-51 104 9v230H0" fill="url(#hills)"/>
+ <path d="M0 243l76 2 23 13 30 3 121 48 77-19 56 25 20-6 17 6 96-41 79-9 56-47 33 4 115-51 55 20 30 200-884 50z" fill="#232723"/>
+ <path d="M0 319l74 4 85 16 178-2 134 27 65-22 53-1 85-35 93-9 97-26v177H0" fill="#16191a"/></g>
+ <path d="M0 475h860" stroke="#444"/><ellipse cx="424" cy="474" rx="362" ry="11" fill="#07090a" opacity=".82"/>
+</svg>

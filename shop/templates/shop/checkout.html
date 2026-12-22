@@ -1,0 +1,6 @@
+{% extends 'shop/base.html' %}{% load shopfmt %}{% block title %}تکمیل خرید{% endblock %}
+{% block body %}<section class="wrap panel"><div class="section-title"><h2>تکمیل خرید</h2><a href="{% url 'cart' %}">ویرایش سبد ←</a></div>
+<form class="split checkout" method="post">{% csrf_token %}<input type="hidden" name="ticket" value="{{ ticket }}"><div class="box">{{ form.as_p }}</div>
+<aside class="box"><h3>خلاصه سفارش</h3>{% for r in rows %}<p class="row"><span>{{ r.p.name }}</span><span>× {{ r.qty|fa }}</span></p>{% endfor %}{% include 'shop/totals.html' %}
+{% if ready %}{% if sandbox %}<p class="notice">درگاه آزمایشی است؛ پرداخت واقعی انجام نمی‌شود.</p>{% endif %}<p>موجودی به مدت ۳۰ دقیقه رزرو می‌شود.</p><button class="btn lime full">پرداخت با زرین‌پال <svg><use href="#left"/></svg></button>{% else %}<p class="notice">درگاه پرداخت هنوز فعال نشده است. امکان ثبت سفارش در حال حاضر وجود ندارد.</p>{% endif %}</aside></form>
+</section>{% endblock %}

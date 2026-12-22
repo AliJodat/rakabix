@@ -1,0 +1,72 @@
+name: rekabix
+x-app: &app
+  image: rekabix-app:local
+  build: .
+  environment: &settings
+    SITE_URL: https://${DOMAIN:?set DOMAIN in .env}
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY}
+    POSTGRES_HOST: db
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    ZARINPAL_MERCHANT_ID: ${ZARINPAL_MERCHANT_ID:-}
+    ZARINPAL_SANDBOX: ${ZARINPAL_SANDBOX:-1}
+    SHIPPING_TOMAN: ${SHIPPING_TOMAN:-0}
+  volumes:
+    - media:/app/media
+  restart: unless-stopped
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: rekabix
+      POSTGRES_USER: rekabix
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rekabix -d rekabix"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  migrate:
+    <<: *app
+    command: python manage.py migrate --noinput
+    restart: "no"
+  web:
+    <<: *app
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  worker:
+    <<: *app
+    environment:
+      <<: *settings
+      BALE_TOKEN: ${BALE_TOKEN:-}
+      BALE_ADMIN_IDS: ${BALE_ADMIN_IDS:-}
+    command: python manage.py worker
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  proxy:
+    image: caddy:2-alpine
+    ports:
+      - '80:80'
+      - '443:443'
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - media:/media:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+    depends_on:
+      - web
+volumes:
+  pgdata:
+  media:
+  caddy_data:
+  caddy_config:

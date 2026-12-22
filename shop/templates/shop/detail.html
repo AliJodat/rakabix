@@ -1,0 +1,7 @@
+{% extends 'shop/base.html' %}{% load shopfmt %}{% block title %}{{ p.name }}{% endblock %}
+{% block body %}<section class="wrap panel"><a href="/?c={{ p.category }}#store">بازگشت به {{ p.get_category_display }} ←</a>
+<div class="detail box"><div class="visual">{% include 'shop/picture.html' %}</div><div class="copy"><small>{{ p.get_category_display }}</small><h1>{{ p.name }}</h1>
+{% if not p.photo %}<small>تصویر نمونهٔ دسته‌بندی</small>{% endif %}
+<div>{{ p.description|linebreaks }}</div>{% if p.service %}<p class="notice">برای هماهنگی زمان مراجعه، بعد از پرداخت با شما تماس می‌گیریم.</p>{% endif %}
+<h2>{{ p.price|money }} تومان</h2>
+{% if p.free %}<form action="{% url 'change' p.pk %}" method="post">{% csrf_token %}<button name="action" value="add" class="btn lime"><svg><use href="#bag"/></svg>{% if p.service %}افزودن خدمت به سبد{% else %}افزودن به سبد خرید{% endif %}</button></form>{% else %}<b>فعلاً ناموجود</b>{% endif %}</div></div></section>{% endblock %}

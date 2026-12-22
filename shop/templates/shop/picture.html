@@ -1,0 +1,1 @@
+{% load static %}{% if p.photo %}<img src="{{ p.photo.url }}" alt="{{ p.name }}">{% else %}<img src="{% get_static_prefix %}shop/{{ p.category }}.svg" alt="طرح نمونه {{ p.get_category_display }}">{% endif %}
